@@ -1,0 +1,105 @@
+@model List<Dominos.Web.Models.MenuItemViewModel>
+@{
+    ViewData["Title"] = "Our Menu";
+    var categories = Model.Select(m => m.Category).Distinct().OrderBy(c => c).ToList();
+    var currentCategory = ViewBag.CurrentCategory as string;
+    var currentSearch = ViewBag.CurrentSearch as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-0">Our Menu</h1>
+        <p class="text-muted">Browse our selection of delicious food prepared fresh daily.</p>
+    </div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-action="Create" class="btn btn-primary">+ Add Item</a>
+    }
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <form method="get" class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" placeholder="Search menu items..."
+                   value="@currentSearch" />
+            <input type="hidden" name="category" value="@currentCategory" />
+            <button type="submit" class="btn btn-outline-primary">Search</button>
+            @if (!string.IsNullOrEmpty(currentSearch) || !string.IsNullOrEmpty(currentCategory))
+            {
+                <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+            }
+        </form>
+    </div>
+    <div class="col-md-4">
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(currentCategory) ? "btn-primary" : "btn-outline-primary")">All</a>
+            @foreach (var cat in categories)
+            {
+                <a asp-action="Index" asp-route-category="@cat" asp-route-search="@currentSearch"
+                   class="btn btn-sm @(currentCategory == cat ? "btn-primary" : "btn-outline-primary")">@cat</a>
+            }
+        </div>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 col-lg-3">
+                <div class="card menu-item-card @(item.IsAvailable ? "" : "opacity-50")">
+                    <div class="card-body">
+                        <span class="category-badge">@item.Category</span>
+                        <h5 class="card-title mt-2">@item.Name</h5>
+                        @if (!string.IsNullOrEmpty(item.Description))
+                        {
+                            <p class="card-text text-muted small">@item.Description</p>
+                        }
+                        <div class="price">@item.Price.ToString("C")</div>
+                        @if (!item.IsAvailable)
+                        {
+                            <span class="badge bg-warning text-dark mt-2">Currently Unavailable</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success mt-2">Available</span>
+                        }
+                        <div class="mt-3 d-flex gap-2 flex-wrap">
+                            @if (item.IsAvailable)
+                            {
+                                <a asp-controller="Order" asp-action="Create" asp-route-menuItemId="@item.Id"
+                                   class="btn btn-sm btn-primary flex-grow-1">Order Now</a>
+                                <a asp-controller="Takeout" asp-action="Create" asp-route-menuItemId="@item.Id"
+                                   class="btn btn-sm btn-outline-primary flex-grow-1">Takeout</a>
+                            }
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <div class="w-100 d-flex gap-2 mt-1">
+                                    <a asp-action="Edit" asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-outline-secondary flex-grow-1">Edit</a>
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="flex-grow-1"
+                                          onsubmit="return confirm('Delete @item.Name from menu?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete</button>
+                                    </form>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="text-center py-5">
+        <div class="mb-3" style="font-size: 3rem;">🍕</div>
+        <h3>Menu Coming Soon</h3>
+        <p class="text-muted">We're preparing our menu. Check back later!</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-action="Create" class="btn btn-primary">Add First Item</a>
+        }
+    </div>
+}

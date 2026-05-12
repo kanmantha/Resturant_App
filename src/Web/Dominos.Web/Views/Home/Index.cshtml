@@ -1,0 +1,56 @@
+﻿@* Dominos.Web - Home page with hero section and feature navigation *@
+@{
+    ViewData["Title"] = "Welcome to Dominos";
+}
+
+@* Hero section with brand message *@
+<div class="hero-section">
+    <h1>Welcome to Dominos Restaurant</h1>
+    <p class="lead">
+        Your favorite place for delicious food and great dining experiences.
+        Reserve a table, browse our menu, or order takeout — all from here.
+    </p>
+</div>
+
+@* Feature cards linking to main sections *@
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card feature-card">
+            <div class="card-body">
+                <div class="icon">📅</div>
+                <h5>Make a Reservation</h5>
+                <p>Book a table for your next dining experience with us. Choose your date, time, and guest count.</p>
+                <a asp-controller="Reservations" asp-action="Create" class="btn btn-primary">Reserve Now</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card feature-card">
+            <div class="card-body">
+                <div class="icon">🍕</div>
+                <h5>View Our Menu</h5>
+                <p>Browse our full menu of delicious items. From classic pizzas to fresh sides and beverages.</p>
+                <a asp-controller="Menu" asp-action="Index" class="btn btn-primary">View Menu</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card feature-card">
+            <div class="card-body">
+                <div class="icon">🛵</div>
+                <h5>Place a Takeout Order</h5>
+                <p>Order online for quick pickup. Freshly prepared food ready when you arrive.</p>
+                <a asp-controller="Takeout" asp-action="Index" class="btn btn-primary">Order Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Recent reservations section (visible when more features are added) *@
+<div class="mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Recent Reservations</h3>
+        <a asp-controller="Reservations" asp-action="Index" class="btn btn-outline-primary btn-sm">View All</a>
+    </div>
+    <p class="text-muted">Start by making your first reservation or exploring our menu above.</p>
+</div>

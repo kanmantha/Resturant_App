@@ -1,0 +1,6 @@
+@TakeoutService_HostAddress = http://localhost:5023
+
+GET {{TakeoutService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

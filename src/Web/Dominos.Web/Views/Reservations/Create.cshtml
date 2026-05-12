@@ -1,0 +1,92 @@
+@* Dominos.Web - Reservation creation form *@
+@model Dominos.Web.Models.ReservationViewModel
+@{
+    ViewData["Title"] = "Create Reservation";
+}
+
+@* Page header *@
+<div class="mb-4">
+    <h1 class="mb-0">Create a Reservation</h1>
+    <p class="text-muted">Fill in the details below to book a table at Dominos Restaurant.</p>
+</div>
+
+@* Reservation form card *@
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div class="row">
+                @* Customer name *@
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CustomerName" class="form-label">Full Name</label>
+                    <input asp-for="CustomerName" class="form-control" placeholder="John Doe" required />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+                </div>
+
+                @* Phone number *@
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Phone" class="form-label">Phone Number</label>
+                    <input asp-for="Phone" class="form-control" placeholder="+1 (555) 123-4567" required />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                @* Email *@
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Email" class="form-label">Email Address</label>
+                    <input asp-for="Email" class="form-control" type="email" placeholder="john@example.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                @* Date picker *@
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ReservationDate" class="form-label">Reservation Date</label>
+                    <input asp-for="ReservationDate" class="form-control" type="date"
+                           min="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                    <span asp-validation-for="ReservationDate" class="text-danger"></span>
+                </div>
+
+                @* Time slot dropdown *@
+                <div class="col-md-6 mb-3">
+                    <label asp-for="TimeSlot" class="form-label">Time Slot</label>
+                    <select asp-for="TimeSlot" class="form-select" required>
+                        <option value="">Select a time...</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select>
+                    <span asp-validation-for="TimeSlot" class="text-danger"></span>
+                </div>
+
+                @* Number of guests *@
+                <div class="col-md-6 mb-3">
+                    <label asp-for="NumberOfGuests" class="form-label">Number of Guests</label>
+                    <input asp-for="NumberOfGuests" class="form-control" type="number" min="1" max="20"
+                           value="2" required />
+                    <span asp-validation-for="NumberOfGuests" class="text-danger"></span>
+                </div>
+
+                @* Notes *@
+                <div class="col-12 mb-4">
+                    <label asp-for="Notes" class="form-label">Special Requests (optional)</label>
+                    <textarea asp-for="Notes" class="form-control" rows="2"
+                              placeholder="Allergies, celebrations, seating preferences..."></textarea>
+                </div>
+            </div>
+
+            @* Action buttons *@
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@* Client-side validation scripts *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

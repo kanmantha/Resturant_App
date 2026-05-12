@@ -1,0 +1,80 @@
+@model Dominos.Web.Models.OrderViewModel
+@{
+    ViewData["Title"] = "New Order";
+    var menuItems = ViewBag.MenuItems as List<Dominos.Web.Models.MenuItemViewModel> ?? new();
+    var preselectedId = ViewBag.PreselectedItemId as int?;
+}
+
+<div class="mb-4">
+    <h1 class="mb-0">New Dine-In Order</h1>
+    <p class="text-muted">Select items and enter customer details to place an order.</p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <input type="hidden" asp-for="OrderDate" />
+            <h5 class="mb-3">Customer Information</h5>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="CustomerName" class="form-label">Customer Name</label>
+                    <input asp-for="CustomerName" class="form-control" required />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Phone" class="form-label">Phone</label>
+                    <input asp-for="Phone" class="form-control" required />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" type="email" />
+                </div>
+            </div>
+
+            <h5 class="mb-3 mt-4">Menu Items</h5>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th style="width:120px;">Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in menuItems.Where(m => m.IsAvailable))
+                        {
+                            var isPreselected = preselectedId.HasValue && preselectedId.Value == item.Id;
+                            <tr class="@(isPreselected ? "table-primary" : "")">
+                                <td>@item.Name</td>
+                                <td><span class="category-badge">@item.Category</span></td>
+                                <td>@item.Price.ToString("C")</td>
+                                <td>
+                                    <input type="number" name="quantities[@item.Id]" class="form-control"
+                                           min="0" max="99" value="@(isPreselected ? 1 : 0)" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Notes" class="form-label">Order Notes (optional)</label>
+                <textarea asp-for="Notes" class="form-control" rows="2"
+                          placeholder="Special instructions for the kitchen..."></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Place Order</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
